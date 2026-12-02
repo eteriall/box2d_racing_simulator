@@ -18,7 +18,7 @@ pygame.mixer.pre_init(44100, -16, 2, 2048)
 pygame.mixer.init()
 pygame.mixer.music.set_volume(0.05)
 
-"""Константы экрана и камеры"""
+"""Screen and Camera Constants"""
 PPM = 23
 TARGET_FPS = 100
 TIME_STEP = 1.0 / TARGET_FPS
@@ -28,7 +28,7 @@ DEBUG = False
 
 
 def shake():
-    """Генератор значений для встряхивания камеры"""
+    """Camera Shake Value Generator"""
     s = -1
     for _ in range(0, 5):
         for x in range(0, 20, 10):
@@ -41,12 +41,12 @@ def shake():
 
 
 def invert(*args):
-    """Инвертируем список координат по y"""
+    """Invert the list of y coordinates"""
     return list(map(lambda x: (x[0], SCREEN_HEIGHT - x[1]), args))
 
 
 def rotate_image(image, pos, originPos, angle):
-    """Вращение картинки"""
+    """Rotate the picture"""
     w, h = image.get_size()
     box = [pygame.math.Vector2(p) for p in [(0, 0), (w, 0), (w, -h), (0, -h)]]
     box_rotate = [p.rotate(angle) for p in box]
@@ -61,10 +61,10 @@ def rotate_image(image, pos, originPos, angle):
 
 
 def load_image(name, colorkey=None, size=None):
-    """Загрузка картинки"""
+    """Load an image"""
     fullname = os.path.join('sprites', name)
     if not os.path.isfile(fullname):
-        print(f"Файл с изображением '{fullname}' не найден")
+        print(f"Image file '{fullname}' not found")
         sys.exit()
     image = pygame.image.load(fullname)
     if size is not None:
@@ -81,7 +81,7 @@ def load_image(name, colorkey=None, size=None):
 
 def my_draw_polygon(poly, body, fixture):
     global delta_y, delta_x
-    """Функция отрисовки полигональных тел"""
+    """Function for drawing polygonal bodies"""
     if not DEBUG and body.userData in ("left_wheel", "right_wheel", "car_body", "border"):
         return
 
@@ -91,7 +91,7 @@ def my_draw_polygon(poly, body, fixture):
     vertices = list(map(lambda x: (int(x[0]), int(x[1])), vertices))
 
     if not DEBUG:
-        # Отрисовка залитого тела
+        # Drawing a filled body
         try:
             if body.userData == "t":
                 pygame.gfxdraw.textured_polygon(screen, vertices, GROUND_TEXTURE, -int(delta_x) % 512,
@@ -111,7 +111,7 @@ def my_draw_polygon(poly, body, fixture):
 
 
 def my_draw_circle(circle, body, fixture):
-    """Функция отрисовки круглых тел"""
+    """Function for drawing round bodies"""
     if not DEBUG and body.userData in ("left_wheel", "right_wheel", "left", "right"):
         return
     position = body.transform * circle.pos * PPM
@@ -130,7 +130,7 @@ def my_draw_circle(circle, body, fixture):
 
 
 def rotate_around_point(xy, degrees, origin=(0, 0)):
-    """Функция, вращающая координаты относительно origin-а"""
+    """Function that rotates coordinates relative to origin"""
     radians = math.radians(degrees)
     x, y = xy
     offset_x, offset_y = origin
@@ -146,13 +146,13 @@ def rotate_around_point(xy, degrees, origin=(0, 0)):
 
 class Button(BrokenButton):
     def __init__(self, win, x, y, width, height, **kwargs):
-        """Я переписал класс кнопки из модуля pygame_widgets"""
+        """I rewrote the button class from the pygame_widgets module"""
         self.userData = kwargs.get('userData', None)
         kwargs["font"] = kwargs.get('font', sf_pro_font_36)
         super(Button, self).__init__(win, x, y, width, height, **kwargs)
 
     def listen(self, events):
-        """Мне не понравилось, как отрабатывает функция прослушки событий поэтому я её переписал."""
+        """I didn’t like how the event listening function worked, so I rewrote it."""
         if not self.hidden:
             for event in events:
                 if event.type == pygame.MOUSEBUTTONDOWN:
@@ -175,7 +175,7 @@ class CategoryButton:
     textColour = (255, 255, 255)
 
     def __init__(self, xy, wh, text, onClick, image=None, radius=20):
-        """Кнопка с задним фоном. Используется в меню."""
+        """Button with background. Used in the menu."""
 
         self.size = (xy, wh)
         self.userData = ''
@@ -208,7 +208,7 @@ class CategoryButton:
     def set_content(self, text='', image=None, backText='',
                     fontSizeBack=200, fontSizeFront=48,
                     onClick=None, userData=None):
-        """Меняем содержимое кнопки"""
+        """Changing the contents of the button"""
         xy, wh = self.size
         x, y = xy
         w, h = wh
@@ -238,18 +238,18 @@ class CategoryButton:
         )
 
     def draw(self):
-        """Отрисовка кнопки"""
+        """Rendering a button"""
         self.back.draw()
         self.front.draw()
 
     def listen(self, events):
-        """Прослушка событий"""
+        """Listening to events"""
         self.front.listen(events)
 
 
 class MainMenu:
     def __init__(self):
-        """Главное меню"""
+        """Main menu"""
 
         self.BACKGROUND_COLOR = (29, 29, 29)
 
@@ -363,33 +363,33 @@ class MainMenu:
         pygame.mixer.music.play(-1, fade_ms=2000)
 
     def load_player_data(self):
-        """Загрузка данных игрока"""
+        """Loading player data"""
         with open("data/player_data.json") as f:
             data = json.load(f)
             return data
 
     @property
     def player_levels(self):
-        """Уровни, которые есть у игрока"""
+        """Levels that the player has"""
         return self.player_data["levels"]
 
     @property
     def player_cars(self):
-        """Транспорт, который есть у игрока"""
+        """Vehicles owned by the player"""
         return self.player_data["cars"]
 
     @property
     def chosen_car_name(self):
-        """Название выбранного автомобиля"""
+        """Name of the selected car"""
         return self.car_names[self.choosen_car_index]
 
     @property
     def chosen_level_name(self):
-        """Название выбранного уровня"""
+        """Name of the selected level"""
         return self.levels_names[self.chosen_level_index]
 
     def swipe_car(self, source=None):
-        """Переключение автомобиля в меню"""
+        """Switching the car in the menu"""
         if source.userData == 'next':
             self.shown_car_index = min(len(self.car_names) - 1, self.shown_car_index + 1)
         else:
@@ -397,7 +397,7 @@ class MainMenu:
         self.update_category_buttons()
 
     def swipe_level(self, source=None):
-        """Переключение уровня в меню"""
+        """Switching level in menu"""
         if source.userData == "next":
             self.shown_level_index = min(len(self.levels_names) - 1, self.shown_level_index + 1)
         else:
@@ -405,7 +405,7 @@ class MainMenu:
         self.update_category_buttons()
 
     def get_upgraded_parameters(self):
-        """Получение 'прокаченных' параметров у автомобиля"""
+        """Get the upgraded vehicle parameters"""
         upgrade_values = self.player_data["cars"][self.chosen_car_name]
         car_data = self.get_cars()[self.chosen_car_name]
         for parameter, level in upgrade_values.items():
@@ -415,7 +415,7 @@ class MainMenu:
         return upgrade_values
 
     def play(self, source=None):
-        """Запуск уровня"""
+        """Starting a level"""
         self.running = True
         modifications = self.get_upgraded_parameters()
         self.loaded_level = Level(level=self.chosen_level_name,
@@ -427,24 +427,24 @@ class MainMenu:
         self.start_time = int(round(time.time() * 1000))
 
     def update_player_data(self):
-        """Загрузка данных игрока в переменную self.player_data"""
+        """Loading player data into self.player_data variable"""
         self.player_data = self.load_player_data()
 
     def choose_vehicle_screen(self, source=None):
-        """Выбор экрана выбора транспорта"""
+        """Selecting the transport selection screen"""
         self.active_screen = self.vehicle_screen
 
     def choose_level_screen(self, source=None):
-        """Выбор экрана выбора уровня"""
+        """Selecting the Level Selection Screen"""
         self.active_screen = self.level_screen
 
     def choose_tuning_screen(self, source=None):
-        """Выбор экрана тюнинга автомобиля"""
+        """Selecting a car tuning screen"""
         self.load_upgrades(self.chosen_car_name)
         self.active_screen = self.tuning_screen
 
     def update(self, surface):
-        """Обновление экрана главного меню"""
+        """Main Menu Screen Update"""
         events = pygame.event.get()
         surface.fill(self.BACKGROUND_COLOR)
 
@@ -483,19 +483,19 @@ class MainMenu:
         pygame.display.flip()
 
     def get_cars(self):
-        """Получение всех автомобилей в игре"""
+        """Getting all the cars in the game"""
         with open("data/cars_settings.json") as f:
             cars = json.load(f)
         return cars
 
     def get_levels(self):
-        """Получение всех уровней в игре"""
+        """Getting all levels in the game"""
         with open("data/levels.json") as f:
             levels = json.load(f)
         return levels
 
     def load_upgrades(self, car_name):
-        """Подгрузка прокаченных параметров машины пользователя для обновления экрана тюнинга"""
+        """Loading the pumped parameters of the user's car to update the tuning screen"""
         car_data = self.get_cars()[self.chosen_car_name]
         upgrades = self.load_player_data()["cars"][car_name]
         for category_button, upgrade_name in zip(self.tuning_screen, list(upgrades.keys())):
@@ -515,7 +515,7 @@ class MainMenu:
                                         userData=upgrade_name, image=image)
 
     def upgrade(self, source):
-        """Прокачка автомобиля"""
+        """Pumping the car"""
         car = self.chosen_car_name
         upgrade_value = source.userData
 
@@ -534,7 +534,7 @@ class MainMenu:
         self.load_upgrades(self.chosen_car_name)
 
     def update_category_buttons(self):
-        """Обновление всех значящих кнопок в меню"""
+        """Updating all meaningful buttons in the menu"""
         if self.shown_level_index == 0:
             self.level_screen[0].hidden = True
         else:
@@ -579,17 +579,17 @@ class MainMenu:
                                                 backText="LOCKED", image=image)
 
     def choose_car(self, source=None):
-        """Выбор автомобиля"""
+        """Car selection"""
         self.choosen_car_index = self.shown_car_index
         self.choose_tuning_screen()
 
     def choose_level(self, source=None):
-        """Выбор уровня"""
+        """Level selection"""
         self.chosen_level_index = self.shown_level_index
         self.choose_vehicle_screen()
 
     def buy_car(self, source=None):
-        """Покупка автомобиля"""
+        """Buying a car"""
         car_name = self.car_names[self.shown_car_index]
         car_data = self.get_cars()[car_name]
         price = car_data["price"]
@@ -600,7 +600,7 @@ class MainMenu:
             self.update_category_buttons()
 
     def buy_level(self, source=None):
-        """Покупка уровня"""
+        """Purchasing a level"""
         level_name = self.levels_names[self.shown_level_index]
         level_data = self.get_levels()[level_name]
         price = level_data["price"]
@@ -611,7 +611,7 @@ class MainMenu:
             self.update_category_buttons()
 
     def save_player_data(self):
-        """Сохранение"""
+        """Saving"""
         with open("data/player_data.json", mode="w") as f:
             json.dump(self.player_data, f)
 
@@ -623,7 +623,7 @@ class Wheel:
                  wheel_friction=1,
                  wheel_size=1,
                  sprite_group=None):
-        """Класс колеса автомобиля"""
+        """Car wheel class"""
         image = load_image(image)
         x, y = parent.position
         self.wheel_body = physical_world.CreateDynamicBody(
@@ -651,32 +651,32 @@ class Wheel:
 
     @property
     def angle(self):
-        """Угол вращения колеса (Rad)"""
+        """Wheel rotation angle (Rad)"""
         return self.wheel_body.angle
 
     @property
     def angularVelocity(self):
-        """Скорость вращения колеса"""
+        """Wheel speed"""
         return self.wheel_body.angularVelocity
 
     @property
     def position(self):
-        """Позиция колеса (m)"""
+        """Wheel position (m)"""
         return self.wheel_body.position
 
     def update(self):
-        """Обновление колеса"""
+        """Wheel update"""
         wheel_pos = invert(self.position * PPM)[0]
         self.sprite.image, self.sprite.rect.topleft = rotate_image(self.wheel_image, wheel_pos,
                                                                    self.wheel_loc_center,
                                                                    self.angle * 180.0 / 3.14)
 
     def __sub__(self, other):
-        """Уменьшение скорости вращения"""
+        """Reducing rotation speed"""
         self.wheel_body.angularVelocity -= other
 
     def __add__(self, other):
-        """Увеличение скорости вращения"""
+        """Increasing rotation speed"""
         self.wheel_body.angularVelocity += other
 
 
@@ -686,7 +686,7 @@ class Terrain:
     n = 0
 
     def __init__(self, level):
-        """Класс поверхности"""
+        """Surface class"""
         self.PHYSICAL_WORLD = level.PHYSICAL_WORLD
         self.terrains = list()
         self.enities_chunks = list()
@@ -696,7 +696,7 @@ class Terrain:
         random.seed(level.RANDOM_SEED)
 
     def create_chunk(self):
-        """Создание следующего чанка"""
+        """Creating the next chunk"""
         chunk = []
         entities_in_chunk = []
         for k in range(self.CHUNK_SIZE):
@@ -716,7 +716,7 @@ class Terrain:
         if len(self.terrains) > 1:
             chunk.append(self.create_border())
 
-            # Удаляем предыдущий чанк
+            # Deleting the previous chunk
             for body in self.terrains[0]:
                 self.PHYSICAL_WORLD.DestroyBody(body)
             self.terrains = self.terrains[1:]
@@ -728,8 +728,8 @@ class Terrain:
         return chunk, entities_in_chunk
 
     def create_border(self, chunk_index=1):
-        """Создание левого края карты"""
-        # Делаем левый ограничитель, чтобы юзер не выпал за край карты
+        """Creating the left edge of the map"""
+        # We make a left limiter so that the user does not fall off the edge of the map
         pos = self.terrains[chunk_index][0].position.x - 2, self.terrains[chunk_index][0].position.y + 40
         border = self.PHYSICAL_WORLD.CreateStaticBody(position=pos)
         border.userData = "border"
@@ -738,16 +738,16 @@ class Terrain:
 
     @property
     def first_chunk_pos(self):
-        """Позиция первой клетки первого чанка в метрах"""
+        """Position of the first cell of the first chunk in meters"""
         return self.terrains[0][0].position
 
     @property
     def last_chunk_position(self):
-        """Позиция последней клетки первого чанка в метрах"""
+        """Position of the last cell of the first chunk in meters"""
         return self.tile_position
 
     def create_chunk_tile(self, position, angle):
-        """Создание клетки чанка"""
+        """Creating a chunk cell"""
         self.n += 1
         groundPieceHeight, groundPieceWidth = 80, random.randint(10, 30)
         body_def = b2BodyDef()
@@ -779,7 +779,7 @@ class Terrain:
         return body, entity
 
     def rotate_floor_tile(self, coords, angle):
-        """Вращаем прямоугольник клетки для разнообразия рельефа"""
+        """Rotate the rectangle of the cell to vary the relief"""
         newcoords = []
         for k in range(len(coords)):
             nc = b2Vec2(0, 0)
@@ -789,17 +789,17 @@ class Terrain:
         return newcoords
 
     def draw_entities(self, surface):
-        """Отрисовка всех статичных объектов-спрайтов сцены"""
+        """Drawing all static sprite objects of the scene"""
         """
-        self.entities_sprite_group.draw(surface) тут не подойдёт,
-         так как нам нужно менять позиции
-        спрайтов относительно сдвига камеры
+self.entities_sprite_group.draw(surface) will not work here,
+since we need to change positions
+sprites relative to camera shift
         """
         for sprite in self.entities_sprite_group:
             surface.blit(sprite.image, self.level.camera.apply(sprite))
 
     def add_entity(self, pos, angle=0):
-        """Добавление статичного объекта-спрайта на сцену"""
+        """Adding a static sprite object to the scene"""
         angle = math.degrees(angle)
         pos = list(pos)
 
@@ -833,12 +833,12 @@ class Camera:
     offset = shake()
 
     def __init__(self, width, height):
-        """Класс камеры для 'слежки' за объектами"""
+        """Camera class for 'tracking' objects"""
         self.state = pygame.Rect(0, 0, width, height)
         self.restrictions = pygame.Rect(0, 0, 1000, 1000)
 
     def set_new_restrictions(self, startx=None, endx=None, starty=None, endy=None):
-        """Изменение ограничений камеры"""
+        """Changing camera restrictions"""
         if startx is not None:
             self.restrictions.x = startx
         if starty is not None:
@@ -849,22 +849,22 @@ class Camera:
             self.restrictions.h = endy
 
     def apply(self, target):
-        """Изменённые координаты левого верхнего угла спрайта относительно камеры"""
+        """Changed coordinates of the upper left corner of the sprite relative to the camera"""
         return target.rect.move(self.state.left + self.delta_x, self.state.top + self.delta_y)
 
     def apply_coords(self, coords):
-        """Изменённые координаты относительно камеры"""
+        """Changed coordinates relative to the camera"""
         x, y = coords
         return x + self.state.x + self.delta_x, y + self.state.top + self.delta_y
 
     def update_xy(self, coords):
-        """Изменение цели камеры"""
+        """Changing the camera target"""
         global delta_x, delta_y
         self.state = self.coords_func(coords)
         delta_x, delta_y = -self.state.x - self.delta_x, self.state.y + self.delta_y
 
     def coords_func(self, target_coords):
-        """Ограничения камеры"""
+        """Camera limitations"""
         l, t, = target_coords
         _, _, w, h = self.state
         l, t = -l + SCREEN_WIDTH / 2, t - SCREEN_HEIGHT / 2 + 100
@@ -874,12 +874,12 @@ class Camera:
 
 class ListenerManager(b2ContactListener):
     def __init__(self, *listeners):
-        """Прослушка коллизий"""
+        """Listening to collisions"""
         b2ContactListener.__init__(self)
         self.listeners = listeners
 
     def BeginContact(self, contact):
-        """Начало контакта"""
+        """Start of contact"""
         fixture_a = contact.fixtureA
         fixture_b = contact.fixtureB
         if fixture_a.body.userData is not None or fixture_b.body.userData is not None:
@@ -887,7 +887,7 @@ class ListenerManager(b2ContactListener):
                 listener.BeginContact(contact)
 
     def EndContact(self, contact):
-        """Конец контакта"""
+        """End of contact"""
         fixture_a = contact.fixtureA
         fixture_b = contact.fixtureB
         if fixture_a.body.userData is not None or fixture_b.body.userData is not None:
@@ -895,17 +895,17 @@ class ListenerManager(b2ContactListener):
                 listener.EndContact(contact)
 
     def PreSolve(self, contact, oldManifold):
-        """пресолв коллизии"""
+        """presolv collision"""
         pass
 
     def PostSolve(self, contact, impulse):
-        """пост-солв коллизии"""
+        """post-solv collision"""
         pass
 
 
 class Car:
     def __init__(self, vehicle_code="", level=None, position=(10, 70), modifications=None):
-        """Класс самого автомобиля"""
+        """The class of the car itself"""
         with open("data/cars_settings.json", "r") as read_file:
             car_data = json.load(read_file)
             if vehicle_code not in car_data:
@@ -914,41 +914,41 @@ class Car:
             parameters = car_data["parameters"]
             sprites = car_data["sprites"]
 
-            # Константы для кастомизации автомобиля
-            # Максимальная достигаемая скорость (Вперёд)
+            # Constants for car customization
+            # Maximum achievable speed (Forward)
             self.MAX_CAR_SPEED = parameters["MAX_CAR_SPEED"]
 
-            # Максимальная достигаемая скорость (Назад)
+            # Maximum achievable speed (Backward)
             self.MAX_CAR_REVERSE_SPEED = parameters["MAX_CAR_REVERSE_SPEED"]
 
-            # Ускорение
+            # Acceleration
             self.ACCELERATION = parameters["ACCELERATION"]
 
-            # Эффективность тормозов
+            # Brake efficiency
             self.BRAKES = parameters["BRAKES"]
 
-            # Ширина Авто
+            # Auto width
             self.CAR_WIDTH = parameters["CAR_WIDTH"]
 
-            # Высота Авто
+            # Height Auto
             self.CAR_HEIGHT = parameters["CAR_HEIGHT"]
 
-            # Сцепление
+            # Clutch
             self.CAR_FRICTION = parameters["CAR_FRICTION"]
 
-            # Дельта для спрайта корпуса
+            # Delta for body sprite
             self.BODY_SPRITE_DELTA = tuple(parameters["BODY_SPRITE_DELTA"])
 
-            # Размер для спрайта корпуса
+            # Size for body sprite
             self.BODY_SPRITE_SCALE = tuple(parameters["BODY_SPRITE_SCALE"])
 
-            # Масса автомобиля
+            # Vehicle weight
             self.BODY_DENSITY = parameters["BODY_DENSITY"]
 
-            # Запас топлива
+            # Fuel reserve
             self.MAX_FUEL = parameters["MAX_FUEL"]
 
-            # Все колёса автомобиля
+            # All car wheels
             self.WHEELS_DATA = parameters["wheels"]
 
             self.ROTATION_SPEED = parameters["ROTATION_SPEED"]
@@ -958,35 +958,35 @@ class Car:
             self.car_body_image = pygame.transform.scale(self.car_body_image, (
                 int(self.BODY_SPRITE_SCALE[0] * PPM * 2), int(self.BODY_SPRITE_SCALE[1] * PPM * 2)))
 
-        # Применение модификаций к автомобилю
+        # Applying modifications to a vehicle
         if modifications is not None:
             for key in modifications:
                 if hasattr(self, key):
                     setattr(self, key, modifications[key])
 
-        # Переменные
+        # Variables
         self.rect = pygame.rect.Rect(0, 0, 0, 0)
         self.sprite_group = pygame.sprite.Group()
         self.fuel = self.MAX_FUEL
 
-        # Физическое положени автомобиля
+        # Physical position of the vehicle
         self.car_flips_n = 0
         self.takeoff_time = -1
 
-        # Инициализация спрайта корпуса автомобиля
+        # Initializing the car body sprite
         self.BODY_SPRITE = pygame.sprite.Sprite(self.sprite_group)
         self.BODY_SPRITE.image = self.car_body_image
         self.BODY_SPRITE.rect = self.BODY_SPRITE.image.get_rect()
 
-        # Рассчёты для корпуса и колёс
+        # Calculations for body and wheels
         x, y = position
         w, h = (self.CAR_WIDTH, self.CAR_HEIGHT)
 
-        # Связь с уровнем
+        # Level connection
         self.PHYSICAL_WORLD = level.PHYSICAL_WORLD
         self.level = level
 
-        # Инициализация физического тела корпуса
+        # Initializing the body physical body
         self.main_body = self.PHYSICAL_WORLD.CreateDynamicBody(position=(x, y))
         self.main_body.userData = "car_body"
         main_body_fixture = self.main_body.CreatePolygonFixture(box=(w, h), density=self.BODY_DENSITY, friction=1)
@@ -995,7 +995,7 @@ class Car:
         self.wheels = []
         self.flipped_frame_counter = 0
 
-        # Создание всех колёс
+        # Creation of all wheels
         for wheel_name in self.WHEELS_DATA:
             wheel_data = self.WHEELS_DATA[wheel_name]
             wheel_density = wheel_data["WHEEL_DENSITY"]
@@ -1013,17 +1013,17 @@ class Car:
 
     @property
     def is_grounded(self):
-        """Автомобиль ноходится на земле"""
+        """The car is on the ground"""
         return all(self.wheel_grounding.values())
 
     @property
     def speed(self):
-        """Скорость автомобиля"""
+        """Vehicle speed"""
         return round(abs(self.main_body.linearVelocity.x) + abs(self.main_body.linearVelocity.y), 2)
 
     @property
     def rpm(self):
-        """Обороты в минуту"""
+        """Revolutions per minute"""
         rpm = 0
         for wheel in self.wheels:
             rpm += abs(wheel.angularVelocity)
@@ -1032,45 +1032,45 @@ class Car:
 
     @property
     def longitude(self):
-        """Положение автомобиля по координате X"""
+        """Vehicle position along X coordinate"""
         return self.main_body.position.x
 
     @property
     def position(self):
-        """Положение автомобиля"""
+        """Vehicle position"""
         return self.main_body.position
 
     def refuel(self):
-        """Заправка автомобиля"""
+        """Refueling the car"""
         self.fuel = self.MAX_FUEL
 
     @property
     def can_drive(self):
-        """Может ли автомобиль продолжать движение"""
+        """Can the car continue to move?"""
         return self.fuel > 0 and not self.flipped_frame_counter > 100
 
     def tilt_left(self):
-        """Наклон влево"""
+        """Tilt left"""
         self.main_body.angularVelocity += self.ROTATION_SPEED / 10
 
     def tilt_right(self):
-        """Наклон вправо"""
+        """Tilt right"""
         self.main_body.angularVelocity -= self.ROTATION_SPEED / 10
 
     def move(self):
-        """Нажатие на педаль газа"""
+        """Pressing the gas pedal"""
         for wheel in self.wheels:
             if wheel.wheel_body.angularVelocity > -self.MAX_CAR_SPEED:
                 wheel.wheel_body.angularVelocity -= self.ACCELERATION
 
     def brake(self):
-        """Торможение"""
+        """Braking"""
         for wheel in self.wheels:
             if wheel.wheel_body.angularVelocity < self.MAX_CAR_SPEED:
                 wheel.wheel_body.angularVelocity += self.ACCELERATION
 
     def release(self):
-        """Применение силы трения"""
+        """Application of friction force"""
         idle_brake_speed = 0.2
         for wheel in self.wheels:
             try:
@@ -1082,7 +1082,7 @@ class Car:
                 continue
 
     def update(self, events):
-        """Обновление автомобиля"""
+        """Car update"""
         for event in events:
             if event.type == pygame.USEREVENT + 2:
                 self.fuel = max(self.fuel - 1, 0)
@@ -1117,7 +1117,7 @@ class Car:
             self.flipped_frame_counter = 0
 
     def BeginContact(self, contact):
-        """Обработка начала коллизии"""
+        """Handling the start of a collision"""
 
         wheels_names = set(self.wheel_grounding.keys())
         fixture_a = contact.fixtureA
@@ -1125,7 +1125,7 @@ class Car:
         body_a, body_b = fixture_a.body, fixture_b.body
         data_a, data_b = body_a.userData, body_b.userData
 
-        # Связано ли касание с нашим авто?
+        # Is the touch related to our car?
         if data_a not in wheels_names and data_b not in wheels_names:
             return
         if data_a in wheels_names:
@@ -1133,14 +1133,14 @@ class Car:
         if data_b in wheels_names:
             self.wheel_grounding[data_b] = True
         if self.takeoff_time != -1 and time.time() - self.takeoff_time > 2 and self.is_grounded:
-            # Длинный прыжок
+            # Long Jump
             self.level.shake_camera()
             menu.loaded_level.display_message(f"Long jump! {round(time.time() - self.takeoff_time, 1)}", 5)
             self.level.airtimes += 1
             self.level.level_money += int(round(time.time() - self.takeoff_time, 1) * 1000)
 
     def EndContact(self, contact):
-        """Обработка конца коллизии"""
+        """Handling the end of a collision"""
 
         wheels_names = ("left_wheel", "right_wheel")
         fixture_a = contact.fixtureA
@@ -1148,7 +1148,7 @@ class Car:
         body_a, body_b = fixture_a.body, fixture_b.body
         data_a, data_b = body_a.userData, body_b.userData
 
-        # Связано ли касание с нашим авто?
+        # Is the touch related to our car?
         if data_a not in wheels_names and data_b not in wheels_names:
             return
 
@@ -1161,7 +1161,7 @@ class Car:
             self.takeoff_time = time.time()
 
     def distance_to(self, point, count_y=True):
-        """Расчёт расстояния между автотобилем и точкой"""
+        """Calculation of the distance between the car and the point"""
         x, y = point
         sx, sy = self.main_body.position
         return abs(sx - x) + ((sy - y) if count_y else 0)
@@ -1169,11 +1169,11 @@ class Car:
 
 class Level:
     def __init__(self, level=None, vehicle=None, menu=None, vehicle_modifications=None):
-        """Класс уровня"""
+        """Level class"""
         global LINE_COLOR, colors, GROUND_TEXTURE
 
         self.modifications = vehicle_modifications
-        # Подгружаем параметры уровня из json
+        # Loading level parameters from json
         self.VEHICLE_CODE = vehicle
         self.LEVEL_CODE = level
         self.menu = menu
@@ -1205,19 +1205,19 @@ class Level:
 
             self.RANDOM_SEED = level_parameters["seed"]
 
-        # Загружаем авто
+        # Loading the car
         self.vehicle = Car(self.VEHICLE_CODE, self, modifications=self.modifications)
 
-        # Создаём камеру
+        # Creating a camera
         self.camera = Camera(1000000, 1000)
 
-        # Слушатель контактов для отслеживания коллизий
+        # Contact listener for collision tracking
         self.PHYSICAL_WORLD.contactListener = ListenerManager(self.vehicle)
 
-        # Ивент для перемотки
+        # Rewind event
         self.start_time = int(round(time.time() * 1000))
 
-        # Создаём землю
+        # Creating land
         self.terrain = Terrain(self)
         self.terrain.create_chunk()
         self.terrain.create_border(0)
@@ -1269,11 +1269,11 @@ class Level:
 
     @property
     def has_entities(self):
-        """На уровне есть объекты-спрайты"""
+        """There are sprite objects in the level"""
         return self.LEVEL_ENTITIES != []
 
     def end_level(self):
-        """Завершение уровня, gameover экран"""
+        """Completing the level, gameover screen"""
         if self.exit_level_timer is None:
             self.exit_level_timer = pygame.time.get_ticks()
         if self.vehicle.fuel == 0:
@@ -1288,11 +1288,11 @@ class Level:
             self.exit()
 
     def pause(self):
-        """Пауза"""
+        """Pause"""
         self.is_paused = not self.is_paused
 
     def save(self):
-        """Сохранение денег и рекордов"""
+        """Saving money and records"""
         with open("data/player_data.json") as f:
             data = json.load(f)
             data["money"] = int(data["money"] + self.level_money)
@@ -1303,7 +1303,7 @@ class Level:
         self.menu.update_player_data()
 
     def reset(self):
-        """Перезапуск уровня"""
+        """Restarting the level"""
         for body in self.PHYSICAL_WORLD.bodies:
             self.PHYSICAL_WORLD.DestroyBody(body)
         pygame.mixer.music.load('sounds/game.mp3')
@@ -1318,14 +1318,14 @@ class Level:
         self.vehicle = Car(self.VEHICLE_CODE, self, modifications=self.modifications)
 
     def exit(self):
-        """Выход в главное меню"""
+        """Exit to main menu"""
         pygame.mixer.music.load('sounds/menu.mp3')
         pygame.mixer.music.play(-1, fade_ms=2000)
         self.save()
         self.menu.running = False
 
     def update(self):
-        """Обновление уровня"""
+        """Level update"""
         global camera
 
         try:
@@ -1430,14 +1430,14 @@ class Level:
         clock.tick(TARGET_FPS)
 
     def get_fuel_bar_color(self, percent):
-        """Получение цвета полоски по процентам"""
+        """Getting stripe color by percentage"""
         try:
             return fuel_bar_colors.get_at((int(fuel_bar_colors.get_width() / 100 * percent) - 1, 0))
         except IndexError:
             return (255, 0, 0)
 
     def draw_ui(self):
-        """Отрисовка элементов интерфейса"""
+        """Rendering interface elements"""
 
         filled_fuel = pygame.Surface((fuel_rect.get_width(), fuel_rect.get_height()))
         filled_fuel.fill(self.get_fuel_bar_color(self.vehicle.fuel / self.vehicle.MAX_FUEL * 100))
@@ -1499,17 +1499,17 @@ class Level:
             screen.blit(message, (696, 208))
 
     def display_message(self, text, secs):
-        """Отображение сообщения на экране"""
+        """Displaying a message on the screen"""
         self.last_message_display_time = time.time() + secs
         self.message_text = text
 
     def shake_camera(self):
-        """Встряхнуть камеру"""
+        """Shake the camera"""
         self.camera.offset = shake()
 
 
 class GameOverScreen:
-    """Шрифты:"""
+    """Fonts:"""
     sf_pro_font_100 = pygame.font.Font(
         r"data/SFProDisplay-Regular.ttf", 100)
     sf_pro_font_72 = pygame.font.Font(
@@ -1518,13 +1518,13 @@ class GameOverScreen:
         r"data/SFProDisplay-Regular.ttf", 64)
 
     def __init__(self, level):
-        """Класс экрана Game Over"""
+        """Game Over screen class"""
 
-        # Связь с уровнем
+        # Level connection
         self.level = level
         self.last_image = level.last_image
 
-        # Рендерим все элементы
+        # Render all elements
         self.reason = "OUT OF FUEL!" if level.vehicle.fuel == 0 else "FLIPPED OVER!"
         self.reason = self.sf_pro_font_100.render(self.reason, True, (255, 255, 255))
         self.record = f"Record: {self.level.level_record}m"
@@ -1541,7 +1541,7 @@ class GameOverScreen:
         self.click_opacity = 255
         self.click_opacity_increasing = False
 
-        # Делаем снимок машинки
+        # Taking a photo of the car
         car_pos = self.level.camera.apply_coords(self.level.vehicle.BODY_SPRITE.rect.center)
         car_pos = list(car_pos)
         car_pos[0] = max(car_pos[0] - 250, 0)
@@ -1551,10 +1551,10 @@ class GameOverScreen:
         ui_frame = pygame.Surface((811, 811), pygame.SRCALPHA, 32)
         ui_frame.blit(pygame.transform.scale(sub, (700, 580)), (38, 36))
 
-        # Накладываем полароидную рамочку
+        # Putting a Polaroid Frame
         ui_frame.blit(frame, (0, 0))
 
-        # Пишем на фотке
+        # We write on the photo
         stunts = f"{self.level.airtimes}xAIRTIME, {self.level.frontflips + self.level.backflips}xFLIP"
         stunts = self.sf_pro_font_64.render(stunts, True, (86, 86, 86))
         ui_frame.blit(stunts, (117, 646))
@@ -1567,7 +1567,7 @@ class GameOverScreen:
 
         self.ui_frame = ui_frame
 
-        # Вращаем снимок
+        # Rotating the photo
         self.car_image = Sprite()
         self.car_image.image = ui_frame
         self.car_image.rect = self.car_image.image.get_rect()
@@ -1575,7 +1575,7 @@ class GameOverScreen:
         self.start_time = time.time()
 
     def transition(self, image, percent, position=(100, 100)):
-        """Применение перехода к элементам интерфейса"""
+        """Applying a transition to UI elements"""
         angle = min(0, -(90 / 100 * (100 - percent)))
         opacity = min(255 / 100 * percent, 255)
         rotated_image, new_origin = rotate_image(image, position,
@@ -1585,7 +1585,7 @@ class GameOverScreen:
         return rotated_image, new_origin
 
     def update(self, surface):
-        """Обновление - отрисовка"""
+        """Update - rendering"""
         events = pygame.event.get()
 
         for event in events:
@@ -1594,7 +1594,7 @@ class GameOverScreen:
             if event.type == pygame.MOUSEBUTTONDOWN:
                 self.level.gameover_screen_running = False
 
-        # Задний фон - картинка + тинт
+        # Background - picture + tint
         surface.blit(self.last_image, (0, 0))
 
         pygame.gfxdraw.filled_polygon(surface, ((0, 0), (SCREEN_WIDTH, 0),

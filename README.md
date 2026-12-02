@@ -5,46 +5,44 @@
 ![Box2dV](https://img.shields.io/badge/Box2d-2.3.10-brightgreen)
 
 
-Гоночный 2D симулятор, написанный на Python 3.8 с использованием библиотеки pygame и Box2D для симуляции физики.
--  [Последний релиз](https://github.com/eteriall/2D-Mega-Racing-Simulator/releases/download/v1.1/Setup_2D_Mega-Racing_Simulator.exe)
--  [ Скриншоты из игры](https://github.com/eteriall/2D-Mega-Racing-Simulator#фотографии-из-игры)
--  [ Документация моддинга транспорта](https://github.com/eteriall/2D-Mega-Racing-Simulator#создание-новых-автомобилей)
--  [Документация моддинга уровней](https://github.com/eteriall/2D-Mega-Racing-Simulator#создание-новых-уровней)
+Race simulator written in Python 3.8 using pygame and Box2D for physics simulation.
+-  [Latest release](https://github.com/eteriall/2D-Mega-Racing-Simulator/releases/download/v1.1/Setup_2D_Mega-Racing_Simulator.exe)
+-  [Game screenshots](https://github.com/eteriall/2D-Mega-Racing-Simulator#game-screenshots)
+-  [Vehicle modding guide](https://github.com/eteriall/2D-Mega-Racing-Simulator#creating-new-cars)
+-  [Level modding guide](https://github.com/eteriall/2D-Mega-Racing-Simulator#creating-new-levels)
 
 
 
-## Установка
-Хотите поиграть? [Cкачайте последнюю версию игры](https://github.com/eteriall/2D-Mega-Racing-Simulator/releases/download/v1.1/Setup_2D_Mega-Racing_Simulator.exe)!
+## Installation
+Want to play? [Download the latest version of the game](https://github.com/eteriall/2D-Mega-Racing-Simulator/releases/download/v1.1/Setup_2D_Mega-Racing_Simulator.exe)!
 
-Если вы хотите модифицировать __исходный код__ или просто посмотреть -
-как и что работает:
+If you want to modify the __source code__ or simply inspect how it works:
 
-1. Склонируйте этот репозиторий на ваше устройство:
+1. Clone this repository to your machine:
 
     `git clone https://github.com/eteriall/2D-Mega-Racing-Simulator.git`
     
-2. Установите все необходимые модули:
+2. Install the required packages:
 
     `pip install -r requirements.txt`
 
-3. Запустите скрипт _game.py_:
+3. Run the _game.py_ script:
 
     `python3 game.py`
 
-3. __Наслаждайтесь!__
+3. __Enjoy!__
 
-## Модификация автомобилей, уровней и игровых объектов
-Любой начинающий программист может написать расширение для нашей игры!
-Пользователи могут добавлять транспорт и уровни. Сейчас расскажу, как.
-Данная опция доступна в обеих версиях - и с исходным кодом, и с
-скомпилированным исполняемым файлом.
+## Modifying vehicles, levels, and game objects
+Any beginner programmer can create an extension for our game!
+Players can add vehicles and levels. Here is how.
+This option is available in both versions, the source version and the
+compiled executable.
 
-### Создание новых автомобилей
-1. Откройте файл `/data/cars_settings.json`
-2. В этом файле хранятся все параметры автомобилей в игре. Вы также
-   можете модифицировать параметры уже существующих автомобилей.
-3. Чтобы добавить совершенно новый автомобиль - вставьте в файл
-   следующую структуру:
+### Creating new cars
+1. Open `/data/cars_settings.json`.
+2. This file stores all vehicle parameters in the game. You can also
+   modify the parameters of existing cars.
+3. To add a completely new car, insert the following structure:
    ```
    "My-car": {
     "price": 0,
@@ -120,77 +118,65 @@
    }
     ```
 
-   В этой структуре находится вся информация об автомобиле - его
-   максимальная скорость, положение каждого колеса, стоимость автомобиля
-   и т.д.
+   This structure contains all information about the car: its maximum
+   speed, wheel positions, price, and so on.
 
-   Рассмотрим каждый из параметров:
-   - `my-car` - Вместо этого параметра - укажите название нового
-     транспорта
-   - `price` - Стоимость автомобиля
-   - `preview` - Путь к превью автомобиля. Картинка должна быть размером
-     806x613px
-   - `parameters` - Все параметры автомобиля
-     - `MAX_FUEL` - Количество топлива в автомобиле
-     - `MAX_CAR_SPEED` - Максимальная скорость автомобиля
-     - `MAX_CAR_REVERSE_SPEED` - Максимальная скорость автомобиля при
-       движении назад
-     - `ACCELERATION` - Ускорение автомобиля
-     - `BRAKES` - Сила торможения
-     - `ROTATION_SPEED` - Управляемость автомобиля в воздухе
-     - `CAR_WIDTH` - Ширина тела автомобиля
-     - `CAR_HEIGHT` - Высота тела автомобиля
-     - `CAR_FRICTION` - Уровень сцепления автомобиля с дорогой
-     - `BODY_DENSITY` - Плотность тела автомобиля
-     - `BODY_SPRITE_DELTA` - Сдвиг спрайта тела автомобиля (в игровых
-       метрах)
-     - `BODY_SPRITE_SCALE` - Размер спрайта тела автомобиля (в игровых
-       метрах)
-     - `wheels` - Все колёса нашего транспорта
-       - `left_wheel` или же `right_wheel` - системные названия для
-         колёс. Вместо этого параметра - укажите название нового колеса
-         для нового транспорта. Названия колёс не должны повторяться.
-       - `WHEEL_DENSITY` - Плотность колеса
-       - `WHEEL_SIZE` - Диаметр колеса в метрах
-       - `WHEEL_POSITION` - Положение колеса относительно центра тела
-         автомобиля
-   - `sprites` - Спрайты для автомобиля
-     - `body` - Путь к спрайту тела автомобиля
-     - `wheel` - Путь к спрайту колеса автомобиля
-   - `upgrades` - Прокачиваемые параметры автомобиля. Их __ОБЯЗАТЕЛЬНО__
-     должно быть 4.
-     -  `MAX_CAR_SPEED` - Вместо этого параметра укажите прокачиваемый
-        параметр. Всего существует 7 прокачиваемых параметров:
-        -  `MAX_FUEL`
-        -  `MAX_CAR_SPEED`
-        -  `ACCELERATION`
-        -  `BRAKES`
-        -  `CAR_FRICTION`
-        -  `BODY_DENSITY`
-        -  `ROTATION_SPEED`
-     - `start_price` - Начальная цена обновления.
-     - `price_multiplier` - Множитель итоговой стоимости. Стоимость
-       апгрейда высчиывается по формуле номер_текущего_уровня *
-       стартовая_цена * множитель_итоговой_стоимости.
-     - `max_value` - Максимальное значение прокачиваеиого параметра.
-       Минимальное значение указывается в параметрах конфигурации самого
-       автомобиля.
-     - `levels` - Количество уровней
+   Let’s go through the parameters:
+   - `my-car` - Replace this with the name of the new vehicle.
+   - `price` - The car price.
+   - `preview` - Path to the car preview image. The image should be
+     806x613px.
+   - `parameters` - All car parameters.
+     - `MAX_FUEL` - Fuel amount in the car.
+     - `MAX_CAR_SPEED` - Maximum car speed.
+     - `MAX_CAR_REVERSE_SPEED` - Maximum reverse speed.
+     - `ACCELERATION` - Car acceleration.
+     - `BRAKES` - Braking power.
+     - `ROTATION_SPEED` - Air control / rotation responsiveness.
+     - `CAR_WIDTH` - Car body width.
+     - `CAR_HEIGHT` - Car body height.
+     - `CAR_FRICTION` - Grip level of the car on the road.
+     - `BODY_DENSITY` - Body density.
+     - `BODY_SPRITE_DELTA` - Offset of the body sprite (in game meters).
+     - `BODY_SPRITE_SCALE` - Size of the body sprite (in game meters).
+     - `wheels` - All wheels of the vehicle.
+       - `left_wheel` or `right_wheel` - built-in wheel names. Replace
+         them with names for your new wheels. Wheel names must be unique.
+       - `WHEEL_DENSITY` - Wheel density.
+       - `WHEEL_SIZE` - Wheel diameter in meters.
+       - `WHEEL_POSITION` - Wheel position relative to the car body.
+   - `sprites` - Vehicle sprites.
+     - `body` - Path to the car body sprite.
+     - `wheel` - Path to the wheel sprite.
+   - `upgrades` - Upgradable car parameters. There __MUST__ be 4 of them.
+     - `MAX_CAR_SPEED` - Replace this with the upgradable parameter. There
+       are 7 upgradable parameters in total:
+        - `MAX_FUEL`
+        - `MAX_CAR_SPEED`
+        - `ACCELERATION`
+        - `BRAKES`
+        - `CAR_FRICTION`
+        - `BODY_DENSITY`
+        - `ROTATION_SPEED`
+     - `start_price` - Initial upgrade price.
+     - `price_multiplier` - Final cost multiplier. Upgrade cost is
+       calculated as current_level_number * starting_price * final_cost_multiplier.
+     - `max_value` - Maximum value of the upgraded parameter. The minimum
+       value is specified in the car's own configuration.
+     - `levels` - Number of levels.
 
-    Изменяя все вышеперечисленные параметры в прикреплённой структуре вы
-    можете создавать новые автомобили для игры! Если автомобиль не
-    отображается в списке автомобилей в игре или игра не запускается
-    после внесённых изменений - проверьте, нет ли ошибок в структуре
-    файла, все ли параметры указаны верно. Если же ничего не помогает -
-    [скачайте файл](https://github.com/eteriall/HillClimbRacing/blob/master/source/data/cars_settings.json)
-    заново.
+   By changing the parameters above in the provided structure, you can
+   create new cars for the game. If a car does not appear in the car list
+   or the game will not start after your changes, check the structure for
+   errors and make sure every parameter is correct. If nothing helps,
+   [download the file](https://github.com/eteriall/HillClimbRacing/blob/master/source/data/cars_settings.json)
+   again.
 
-### Создание новых уровней
-1. Откройте файл `/data/levels.json`
-2. В этом файле хранятся все параметры всех уровней в игре. Вы также
-   можете модифицировать параметры уже существующих уровней.
-3. Чтобы добавить совершенно новый уровень - вставьте в файл следующую
-   структуру:
+### Creating new levels
+1. Open `/data/levels.json`.
+2. This file stores all parameters for all levels in the game. You can
+   also modify existing levels.
+3. To add a completely new level, insert the following structure:
    ```
    "my-level-name" : {
     "line-color": [255, 255, 255],
@@ -211,39 +197,38 @@
       }  
     }
    ```
-   Замените `my-level-name` на название вашего уровня.
-   - `line-color` - Цвет линии 'перелома'
-   - `ground-texture` - Путь к изображению с текстурой земли
-   - `bg-texture` - Путь к изображению с текстурой заднего фона
-   - `seed` - Сид генерации мира
-   - `stage-step` - Кол-во метров между чекпойнтами
-   - `preview` - Путь к изображению с превью уровня. Картинка должна быть
-   размером 1093x609px.
-   - `level-entities-frequency` - Частота появления объектов заднего
-   плана. Чем меньше число - тем чаще появляется объект. Минимальное
-   значение - 1.
-   - `gravity` - Сила притяжения к земле.
-   - `max_angle` - Максимальный угол 'перелома' рельефа.
-   - `price` - Стоимость уровня
-   - `level-entities` - Объекты заднего плана. (Необязательный параметр)
-   - - Замените `my-entity` на тэг для вашего объекта.
-     - `path` - Путь к изображению с вашим объектом
-     - `align` - Точка, за которую спрайт объекта будет крепиться на
-       земле. Значения параметра:
-       - `midbottom` - Центр, нижняя сторона.
-       - `bottomleft` - Левый нижний угол.
-       - `bottomright` - Правый нижний угол.
-       - `delta_y` - Сдвиг вашего объекта по оси Y.
+   Replace `my-level-name` with your level name.
+   - `line-color` - The "break" line color.
+   - `ground-texture` - Path to the ground texture image.
+   - `bg-texture` - Path to the background texture image.
+   - `seed` - World generation seed.
+   - `stage-step` - Distance in meters between checkpoints.
+   - `preview` - Path to the level preview image. The image should be
+     1093x609px.
+   - `level-entities-frequency` - Frequency of background entities. The
+     lower the number, the more often the object appears. Minimum value is
+     1.
+   - `gravity` - Gravity strength.
+   - `max_angle` - Maximum terrain "break" angle.
+   - `price` - Level price.
+   - `level-entities` - Background entities. Optional.
+   - - Replace `my-entity` with the tag for your object.
+     - `path` - Path to the image for your object.
+     - `align` - Anchor point used to place the sprite on the ground.
+       Possible values:
+       - `midbottom` - Center, bottom side.
+       - `bottomleft` - Bottom-left corner.
+       - `bottomright` - Bottom-right corner.
+       - `delta_y` - Shift of your object along the Y axis.
 
-   Изменяя все вышеперечисленные параметры в прикреплённой структуре вы
-   можете создавать новые уровни для игры! Если уровень не отображается
-   в игре после внесённых изменений - проверьте, нет ли ошибок в
-   структуре файла, все ли параметры указаны верно. Если же ничего не
-   помогает -
-   [скачайте файл](https://github.com/eteriall/HillClimbRacing/blob/master/source/data/levels.json)
-   заново.
+   By changing the parameters above in the provided structure, you can
+   create new levels for the game. If a level does not appear in the game
+   after your changes, check the file structure for errors and make sure
+   all parameters are correct. If nothing helps,
+   [download the file](https://github.com/eteriall/HillClimbRacing/blob/master/source/data/levels.json)
+   again.
 
-## Фотографии из игры
+## Game screenshots
 ![screenshot0](https://github.com/eteriall/HillClimbRacing/blob/master/source/screenshots/screenshot0.png)
 
 ![screenshot](https://github.com/eteriall/2D-Mega-Racing-Simulator/blob/master/source/screenshots/screenshot.png)
