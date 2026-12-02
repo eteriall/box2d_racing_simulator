@@ -1,26 +1,26 @@
-# 2D Mega-Racing Simulator 
-![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/eteriall/2D-Mega-Racing-Simulator)
-![Lines of code](https://img.shields.io/tokei/lines/github/eteriall/2D-Mega-Racing-Simulator) 
+# Box2D Racing Simulator
+![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/eteriall/box2d_racing_simulator)
+![Lines of code](https://img.shields.io/tokei/lines/github/eteriall/box2d_racing_simulator)
 ![PygameV](https://img.shields.io/badge/pygame-2.0.0-brightgreen)
 ![Box2dV](https://img.shields.io/badge/Box2d-2.3.10-brightgreen)
 
 
 Race simulator written in Python 3.8 using pygame and Box2D for physics simulation.
--  [Latest release](https://github.com/eteriall/2D-Mega-Racing-Simulator/releases/download/v1.1/Setup_2D_Mega-Racing_Simulator.exe)
--  [Game screenshots](https://github.com/eteriall/2D-Mega-Racing-Simulator#game-screenshots)
--  [Vehicle modding guide](https://github.com/eteriall/2D-Mega-Racing-Simulator#creating-new-cars)
--  [Level modding guide](https://github.com/eteriall/2D-Mega-Racing-Simulator#creating-new-levels)
+-  [Latest release](https://github.com/eteriall/box2d_racing_simulator/releases/download/v1.1/Setup_2D_Mega-Racing_Simulator.exe)
+-  [Game screenshots](https://github.com/eteriall/box2d_racing_simulator#game-screenshots)
+-  [Vehicle modding guide](https://github.com/eteriall/box2d_racing_simulator#creating-new-cars)
+-  [Level modding guide](https://github.com/eteriall/box2d_racing_simulator#creating-new-levels)
 
 
 
 ## Installation
-Want to play? [Download the latest version of the game](https://github.com/eteriall/2D-Mega-Racing-Simulator/releases/download/v1.1/Setup_2D_Mega-Racing_Simulator.exe)!
+Want to play? [Download the latest version of the game](https://github.com/eteriall/box2d_racing_simulator/releases/download/v1.1/Setup_2D_Mega-Racing_Simulator.exe)!
 
 If you want to modify the __source code__ or simply inspect how it works:
 
 1. Clone this repository to your machine:
 
-    `git clone https://github.com/eteriall/2D-Mega-Racing-Simulator.git`
+    `git clone https://github.com/eteriall/box2d_racing_simulator.git`
     
 2. Install the required packages:
 
@@ -169,7 +169,7 @@ compiled executable.
    create new cars for the game. If a car does not appear in the car list
    or the game will not start after your changes, check the structure for
    errors and make sure every parameter is correct. If nothing helps,
-   [download the file](https://github.com/eteriall/HillClimbRacing/blob/master/source/data/cars_settings.json)
+   [download the file](source/data/cars_settings.json)
    again.
 
 ### Creating new levels
@@ -225,12 +225,12 @@ compiled executable.
    create new levels for the game. If a level does not appear in the game
    after your changes, check the file structure for errors and make sure
    all parameters are correct. If nothing helps,
-   [download the file](https://github.com/eteriall/HillClimbRacing/blob/master/source/data/levels.json)
+   [download the file](source/data/levels.json)
    again.
 
 ## Game screenshots
-![screenshot0](https://github.com/eteriall/HillClimbRacing/blob/master/source/screenshots/screenshot0.png)
+![screenshot0](source/screenshots/screenshot0.png)
 
-![screenshot](https://github.com/eteriall/2D-Mega-Racing-Simulator/blob/master/source/screenshots/screenshot.png)
+![screenshot](source/screenshots/screenshot.png)
 
-![screenshot2](https://github.com/eteriall/HillClimbRacing/blob/master/source/screenshots/screenshot2.png)
+![screenshot2](source/screenshots/screenshot2.png)
