@@ -1,9 +1,7 @@
 # Box2D Racing Simulator
-![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/eteriall/box2d_racing_simulator)
-![Lines of code](https://img.shields.io/tokei/lines/github/eteriall/box2d_racing_simulator)
-![PygameV](https://img.shields.io/badge/pygame-2.0.0-brightgreen)
-![Box2dV](https://img.shields.io/badge/Box2d-2.3.10-brightgreen)
 
+[![Latest release](https://img.shields.io/github/v/release/eteriall/box2d_racing_simulator)](https://github.com/eteriall/box2d_racing_simulator/releases/latest)
+[![Box2D](https://img.shields.io/badge/Box2D-2.3.10-brightgreen)](https://pypi.org/project/Box2D/2.3.10/)
 
 Race simulator written in Python 3.8 using pygame and Box2D for physics simulation.
 -  [Latest release](https://github.com/eteriall/box2d_racing_simulator/releases/download/v1.1/Setup_2D_Mega-Racing_Simulator.exe)
