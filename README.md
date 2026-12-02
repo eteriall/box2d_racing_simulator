@@ -5,11 +5,14 @@
 
 Race simulator written in Python 3.8 using pygame and Box2D for physics simulation.
 -  [Latest release](https://github.com/eteriall/box2d_racing_simulator/releases/download/v1.1/Setup_2D_Mega-Racing_Simulator.exe)
--  [Game screenshots](https://github.com/eteriall/box2d_racing_simulator#game-screenshots)
 -  [Vehicle modding guide](https://github.com/eteriall/box2d_racing_simulator#creating-new-cars)
 -  [Level modding guide](https://github.com/eteriall/box2d_racing_simulator#creating-new-levels)
 
-
+<p>
+  <img src="source/screenshots/screenshot0.png" width="32%" alt="Racing simulator screenshot 1">
+  <img src="source/screenshots/screenshot.png" width="32%" alt="Racing simulator screenshot 2">
+  <img src="source/screenshots/screenshot2.png" width="32%" alt="Racing simulator screenshot 3">
+</p>
 
 ## Installation
 Want to play? [Download the latest version of the game](https://github.com/eteriall/box2d_racing_simulator/releases/download/v1.1/Setup_2D_Mega-Racing_Simulator.exe)!
@@ -225,10 +228,3 @@ compiled executable.
    all parameters are correct. If nothing helps,
    [download the file](source/data/levels.json)
    again.
-
-## Game screenshots
-![screenshot0](source/screenshots/screenshot0.png)
-
-![screenshot](source/screenshots/screenshot.png)
-
-![screenshot2](source/screenshots/screenshot2.png)
